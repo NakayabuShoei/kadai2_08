@@ -25,15 +25,26 @@
         </figcaption>
       </figure>
       <figure>
-        {% if cpu == "rock" %}
-        <img src="{{ url_for('static', filename='janken_gu.png') }}" alt="Rock" width="150">
-        {% elif cpu == "scissor" %}
-        <img src="{{ url_for('static', filename='janken_choki.png') }}" alt="Scissor" width="150">
-        {% elif cpu == "paper" %}
-        <img src="{{ url_for('static', filename='janken_pa.png') }}" alt="Paper" width="150">
+        {% if settai_mode == true %}
+          {% if hand == "rock" %}
+          <img src="{{ url_for('static', filename='janken_choki.png') }}" alt="Scissor" width="150">
+          {% elif hand == "scissor" %}
+          <img src="{{ url_for('static', filename='janken_pa.png') }}" alt="Paper" width="150">
+          {% elif hand == "paper" %}
+          <img src="{{ url_for('static', filename='janken_gu.png') }}" alt="Rock" width="150">
+          {% else %}
+          <img src="{{ url_for('static', filename='mark_batsu.png') }}" alt="Batsu" width="150">
+          {% endif %}
         {% else %}
-        <img src="{{ url_for('static', filename='mark_batsu.png') }}" alt="Batsu" width="150">
-        {% endif %}
+          {% if cpu == "rock" %}
+          <img src="{{ url_for('static', filename='janken_gu.png') }}" alt="Rock" width="150">
+          {% elif cpu == "scissor" %}
+          <img src="{{ url_for('static', filename='janken_choki.png') }}" alt="Scissor" width="150">
+          {% elif cpu == "paper" %}
+          <img src="{{ url_for('static', filename='janken_pa.png') }}" alt="Paper" width="150">
+          {% else %}
+          <img src="{{ url_for('static', filename='mark_batsu.png') }}" alt="Batsu" width="150">
+          {% endif %}
         <figcaption>
           CPU
         </figcaption>
