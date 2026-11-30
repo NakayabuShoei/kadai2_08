@@ -27,6 +27,7 @@ def janken_play():
 
     # チェックONなら "on" が届き、OFFならキー自体が無い(None)
     settai_mode = request.form.get("settai_mode") is not None
+    print("settai_mode:", settai_mode, "hand:", hand)
 
     # リストの中からランダムに選ぶ
     cpu = random.choice(["rock", "scissor", "paper"])
