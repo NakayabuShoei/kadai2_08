@@ -19,20 +19,31 @@ def janken():
 @app.route('/janken/play', methods=["POST"])
 def janken_play():
 
-    # <input type="text" id="your_name" name="name">
     name = request.form.get("name")
     if not name:
         name = "名無しさん"
-    
-    # <input type="radio" id="hand_rock" value="rock" name="hand">
-    # <input type="radio" id="hand_scissor" value="scissor" name="hand">
-    # <input type="radio" id="hand_paper" value="paper" name="hand">
+
     hand = request.form.get("hand", None)
+
+    # チェックONなら "on" が届き、OFFならキー自体が無い(None)
+    settai_mode = request.form.get("settai_mode") is not None
+    print("settai_mode:", settai_mode, "hand:", hand)
 
     # リストの中からランダムに選ぶ
     cpu = random.choice(["rock", "scissor", "paper"])
 
-    # じゃんけん処理
+    # 接待モード：未選択ならグー扱いにして、必ず負ける手を出す
+    if settai_mode:
+        if hand is None:
+            hand = "rock"
+        if hand == "rock":
+            cpu = "scissor"
+        elif hand == "scissor":
+            cpu = "paper"
+        elif hand == "paper":
+            cpu = "rock"
+
+    # じゃんけん処理（元の書き方のまま）
     if hand == cpu:
         result_message = "あいこ"
     else:
@@ -54,13 +65,11 @@ def janken_play():
         else:
             result_message = "後出しはダメです。"
 
-    # 渡したいデータを先に定義しておいてもいいし、テンプレートを先に作っておいても良い
     return render_template('janken_play.html',
                            result_message=result_message,
                            name=name,
                            hand=hand,
                            cpu=cpu)
-
 
 if __name__ == '__main__':
     # portは適宜書き換えてください

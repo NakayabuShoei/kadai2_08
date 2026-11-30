@@ -10,6 +10,13 @@
   <main>
     <h1>じゃんけんゲーム</h1>
     <form action="/janken/play" method="POST">
+
+      <!-- 接待モード -->
+      <p class="settai_mode">
+        <label for="settai_mode">接待モード:</label>
+        <input type="checkbox" id="settai_mode" name="settai_mode">
+      </p>
+
       <p class="name_input">
         <label for="your_name">名前: </label>
         <input type="text" id="your_name" name="name">
