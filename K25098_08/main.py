@@ -1,5 +1,6 @@
 from flask import Flask, request, render_template
 import random # ランダムデータ作成のためのライブラリ
+import datetime
 
 app = Flask(__name__)
 
@@ -7,6 +8,41 @@ app = Flask(__name__)
 @app.route('/')
 def index():
     return render_template('index.html')
+
+@app.route('/uranai')
+def uranai():
+    return render_template('uranai_form.html')
+
+@app.route('/uranai/play', methods=["POST"])
+def uranai_play():
+    name = request.form.get("name", "").strip()
+    if not name:
+        name = "名無しさん"
+    name_length = len(name)
+
+    this_date = int(datetime.datetime.now().strftime("%Y%m%d"))
+    birthday = int(request.form.get("birthday").replace("-", ""))
+
+    result_table = [5, 2, 3, 1, 4]
+    message_list = ["今日は無理をせず、ゆっくり過ごしましょう。",
+                    "小さな幸せに気づける日です。",
+                    "ちょっとした嬉しいことが起こるかも。",
+                    "挑戦したいことがあれば、今日がチャンスです。",
+                    "何をしてもうまくいく、絶好調の一日です。"]
+
+    result_num = result_table[((this_date - birthday) * name_length) % 5]
+
+    result_message = "{}さんの占い結果は...".format(name)
+    message = message_list[result_num - 1]
+
+    return render_template('uranai_play.html',
+                           result_num = result_num,
+                           result_message = result_message,
+                           message = message)
+
+
+
+
 
 # 2. じゃんけんアプリの入力フォーム
 @app.route('/janken')
@@ -43,7 +79,7 @@ def janken_play():
         elif hand == "paper":
             cpu = "rock"
 
-    # じゃんけん処理（元の書き方のまま）
+    # じゃんけん処理
     if hand == cpu:
         result_message = "あいこ"
     else:
