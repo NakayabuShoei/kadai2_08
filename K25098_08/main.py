@@ -33,7 +33,7 @@ def uranai_play():
     
     if not name or not birthday_date:
         if not name:
-            name = "名無しさん"
+            name = "名無し"
         result_num = 1
         message = message_list[0]
 

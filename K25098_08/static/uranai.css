@@ -24,8 +24,10 @@
     height: 100vh;
     display: grid;
     place-items: center;
-    background: #003973;
-    background: linear-gradient(to bottom, red, white);
+    background-image: url("uranai_background.jpg");
+    background-size: cover;      
+    background-position: center;   
+    background-repeat: no-repeat;
   }
   
   input {
