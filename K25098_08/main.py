@@ -17,7 +17,7 @@ def uranai():
 def uranai_play():
     birthday_str = request.form.get("birthday", "").strip()
     name = request.form.get("name", "").strip()
-    result_table = [5, 2, 3, 1, 4]
+    result_table = [5, 1, 3, 2, 4]
     message_list = ["入力不備で占えませんでした",
                     "今日は無理をせず、ゆっくり過ごしましょう。",
                     "小さな幸せに気づける日です。",
@@ -39,7 +39,7 @@ def uranai_play():
 
     else:
         name_length = len(name)
-        birthday = int(birthday_date.strftime("%Y%m%d"))   # ← 追加
+        birthday = int(birthday_date.strftime("%Y%m%d"))  
         this_date = int(datetime.datetime.now().strftime("%Y%m%d"))
 
         result_num = result_table[(abs(this_date - birthday) + name_length) % 5]   # birthday_date → birthday
@@ -51,10 +51,6 @@ def uranai_play():
                            result_num = result_num,
                            result_message = result_message,
                            message = message)
-
-
-
-
 
 # 2. じゃんけんアプリの入力フォーム
 @app.route('/janken')
@@ -77,10 +73,12 @@ def janken_play():
     settai_mode = request.form.get("settai_mode") is not None
     print("settai_mode:", settai_mode, "hand:", hand)
 
-    # リストの中からランダムに選ぶ
+    # 勝利判定
+    is_win = False
+
     cpu = random.choice(["rock", "scissor", "paper"])
 
-    # 接待モード：未選択ならグー扱いにして、必ず負ける手を出す
+    # 接待モード
     if settai_mode:
         if hand is None:
             hand = "rock"
@@ -98,16 +96,19 @@ def janken_play():
         if hand == "rock":
             if cpu == "scissor":
                 result_message = "{}の勝ち".format(name)
+                is_win = True
             else:
                 result_message = "{}の負け".format(name)
         elif hand == "scissor":
             if cpu == "paper":
                 result_message = "{}の勝ち".format(name)
+                is_win = True
             else:
                 result_message = "{}の負け".format(name)
         elif hand == "paper":
             if cpu == "rock":
                 result_message = "{}の勝ち".format(name)
+                is_win = True
             else:
                 result_message = "{}の負け".format(name)
         else:
@@ -117,7 +118,8 @@ def janken_play():
                            result_message=result_message,
                            name=name,
                            hand=hand,
-                           cpu=cpu)
+                           cpu=cpu,
+                           is_win=is_win)
 
 if __name__ == '__main__':
     # portは適宜書き換えてください

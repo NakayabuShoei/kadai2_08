@@ -108,5 +108,8 @@
   
   main h2 {
     text-align: center;
+  }
+
+  main h2.win {
     color: red;
   }
