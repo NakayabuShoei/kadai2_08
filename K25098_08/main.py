@@ -15,25 +15,36 @@ def uranai():
 
 @app.route('/uranai/play', methods=["POST"])
 def uranai_play():
+    birthday_str = request.form.get("birthday", "").strip()
     name = request.form.get("name", "").strip()
-    if not name:
-        name = "名無しさん"
-    name_length = len(name)
-
-    this_date = int(datetime.datetime.now().strftime("%Y%m%d"))
-    birthday = int(request.form.get("birthday").replace("-", ""))
-
     result_table = [5, 2, 3, 1, 4]
-    message_list = ["今日は無理をせず、ゆっくり過ごしましょう。",
+    message_list = ["入力不備で占えませんでした",
+                    "今日は無理をせず、ゆっくり過ごしましょう。",
                     "小さな幸せに気づける日です。",
                     "ちょっとした嬉しいことが起こるかも。",
                     "挑戦したいことがあれば、今日がチャンスです。",
-                    "何をしてもうまくいく、絶好調の一日です。"]
+                    "何をしてもうまくいく、絶好調の一日です。",
+                    ]
+    
+    try:
+        birthday_date = datetime.datetime.strptime(birthday_str, "%Y-%m-%d")
+    except ValueError:
+        birthday_date = None
+    
+    if not name or not birthday_date:
+        if not name:
+            name = "名無しさん"
+        result_num = 1
+        message = message_list[0]
 
-    result_num = result_table[((this_date - birthday) * name_length) % 5]
+    else:
+        name_length = len(name)
+        this_date = int(datetime.datetime.now().strftime("%Y%m%d"))
+
+        result_num = result_table[((this_date - birthday_date) * name_length) % 5]
+        message = message_list[result_num]
 
     result_message = "{}さんの占い結果は...".format(name)
-    message = message_list[result_num - 1]
 
     return render_template('uranai_play.html',
                            result_num = result_num,
