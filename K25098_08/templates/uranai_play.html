@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>占い結果</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='uranai.css') }}">
+</head>
+<body>
+    <main>
+        <h1>占い結果</h1>
+        <h2>{{ result_message }}</h2>
+        <section>
+            <figure>
+                {% if result_num == 1 %}
+                <!-- 凶 -->
+                <img src="{{ url_for('static', filename='uranai_kyou.png') }}" alt="凶" width="400">
+                {% elif result_num == 2 %}
+                <!-- 吉 -->
+                <img src="{{ url_for('static', filename='uranai_kichi.png') }}" alt="吉" width="400">
+                {% elif result_num == 3 %}
+                <!-- 小吉 -->
+                <img src="{{ url_for('static', filename='uranai_shokichi.png') }}" alt="小吉" width="400">
+                {% elif result_num == 4 %}
+                <!-- 中吉 -->
+                <img src="{{ url_for('static', filename='uranai_chukichi.png') }}" alt="中吉" width="400">
+                {% elif result_num == 5 %}
+                <!-- 大吉 -->
+                <img src="{{ url_for('static', filename='uranai_daikichi.png') }}" alt="大吉" width="400">
+                {% endif %}
+            </figure>
+        </section>
+        <h2>{{ message }}</h2>
+    </main>
+</body>
+</html>
