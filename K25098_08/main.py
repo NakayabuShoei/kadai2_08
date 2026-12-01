@@ -39,9 +39,10 @@ def uranai_play():
 
     else:
         name_length = len(name)
+        birthday = int(birthday_date.strftime("%Y%m%d"))   # ← 追加
         this_date = int(datetime.datetime.now().strftime("%Y%m%d"))
 
-        result_num = result_table[((this_date - birthday_date) * name_length) % 5]
+        result_num = result_table[(abs(this_date - birthday) + name_length) % 5]   # birthday_date → birthday
         message = message_list[result_num]
 
     result_message = "{}さんの占い結果は...".format(name)
